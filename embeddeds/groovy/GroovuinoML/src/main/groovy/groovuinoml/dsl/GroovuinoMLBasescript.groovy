@@ -8,6 +8,7 @@ import io.github.mosser.arduinoml.kernel.behavioral.Condition
 import io.github.mosser.arduinoml.kernel.behavioral.LogicalOperator
 import io.github.mosser.arduinoml.kernel.behavioral.NotCondition
 import io.github.mosser.arduinoml.kernel.behavioral.SensorCondition
+import io.github.mosser.arduinoml.kernel.behavioral.SignalTransition
 import io.github.mosser.arduinoml.kernel.structural.Actuator
 import io.github.mosser.arduinoml.kernel.structural.Sensor
 import io.github.mosser.arduinoml.kernel.structural.SIGNAL
@@ -77,6 +78,9 @@ abstract class GroovuinoMLBasescript extends Script {
 				(State)((GroovuinoMLBinding)this.getBinding()).getVariable(state1) : (State)state1
 			State toState = state2 instanceof String ?
 				(State)((GroovuinoMLBinding)this.getBinding()).getVariable(state2) : (State)state2
+			// one "from ... to ..." statement = one transition: created on the first "when",
+			// then each chained "and"/"or" only replaces its condition (a state may have several transitions)
+			SignalTransition transition = null
 			def conditions
 			conditions = { List<List<Condition>> groups ->
 				Condition condition
@@ -88,8 +92,12 @@ abstract class GroovuinoMLBasescript extends Script {
 					condition = condition == null ? conjunction :
 						new BinaryCondition(condition, LogicalOperator.OR, conjunction)
 				}
-				((GroovuinoMLBinding)this.getBinding()).getGroovuinoMLModel().createTransition(
-					fromState, toState, condition)
+				if (transition == null) {
+					transition = ((GroovuinoMLBinding)this.getBinding()).getGroovuinoMLModel().createTransition(
+						fromState, toState, condition)
+				} else {
+					transition.setCondition(condition)
+				}
 				def continuations = [
 					and: { sensor ->
 						[becomes: { signal ->

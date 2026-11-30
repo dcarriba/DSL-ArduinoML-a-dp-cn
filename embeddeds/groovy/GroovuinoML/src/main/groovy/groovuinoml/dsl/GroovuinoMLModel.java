@@ -50,22 +50,25 @@ public class GroovuinoMLModel {
 		this.binding.setVariable(name, state);
 	}
 	
-	public void createTransition(State from, State to, Sensor sensor, SIGNAL value) {
-		createTransition(from, to, new SensorCondition(sensor, value));
+	public SignalTransition createTransition(State from, State to, Sensor sensor, SIGNAL value) {
+		return createTransition(from, to, new SensorCondition(sensor, value));
 	}
 
-	public void createTransition(State from, State to, Condition condition) {
+	// transitions are added in declaration order: the first true one wins
+	public SignalTransition createTransition(State from, State to, Condition condition) {
 		SignalTransition transition = new SignalTransition();
 		transition.setNext(to);
 		transition.setCondition(condition);
-		from.setTransition(transition);
+		from.getTransitions().add(transition);
+		return transition;
 	}
 
-	public void createTransition(State from, State to, int delay) {
+	public TimeTransition createTransition(State from, State to, int delay) {
 		TimeTransition transition = new TimeTransition();
 		transition.setNext(to);
 		transition.setDelay(delay);
-		from.setTransition(transition);
+		from.getTransitions().add(transition);
+		return transition;
 	}
 	
 	public void setInitialState(State state) {

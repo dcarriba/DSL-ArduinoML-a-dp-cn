@@ -11,7 +11,8 @@ public class State implements NamedElement, Visitable {
 
 	private String name;
 	private List<Action> actions = new ArrayList<Action>();
-	private Transition transition;
+	// ordered: when several conditions are true at once, the first transition wins
+	private List<Transition> transitions = new ArrayList<Transition>();
 
 	@Override
 	public String getName() {
@@ -31,12 +32,12 @@ public class State implements NamedElement, Visitable {
 		this.actions = actions;
 	}
 
-	public Transition getTransition() {
-		return transition;
+	public List<Transition> getTransitions() {
+		return transitions;
 	}
 
-	public void setTransition(Transition transition) {
-		this.transition = transition;
+	public void setTransitions(List<Transition> transitions) {
+		this.transitions = transitions;
 	}
 
 	@Override

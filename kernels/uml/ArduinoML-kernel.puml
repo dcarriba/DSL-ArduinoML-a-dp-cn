@@ -63,7 +63,7 @@ App --> "1" State : initial
 App *--> "1..*" Brick : bricks
 
 State *--> "1..*" Action : actions
-State *--> "1" Transition : transition
+State *--> "1..*" Transition : transitions {ordered}
 Transition --> "1" State : next
 
 Brick <|-- Sensor

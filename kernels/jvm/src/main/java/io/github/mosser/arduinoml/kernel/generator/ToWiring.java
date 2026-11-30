@@ -100,10 +100,11 @@ public class ToWiring extends Visitor<StringBuffer> {
 				action.accept(this);
 			}
 
-			if (state.getTransition() != null) {
-				state.getTransition().accept(this);
-				w("\t\tbreak;\n");
+			// each transition leaves the switch when it fires: the first true one (declaration order) wins
+			for (Transition transition : state.getTransitions()) {
+				transition.accept(this);
 			}
+			w("\t\tbreak;\n");
 			return;
 		}
 
@@ -133,6 +134,7 @@ public class ToWiring extends Visitor<StringBuffer> {
 				w(String.format("\t\t\t\t%sLastDebounceTime = millis();\n", sensor.getName()));
 			}
 			w("\t\t\t\tcurrentState = " + transition.getNext().getName() + ";\n");
+			w("\t\t\t\tbreak;\n");
 			w("\t\t\t}\n");
 			return;
 		}
