@@ -13,7 +13,7 @@ This repository is a community-based effort. Contributions for each implementati
 
 ArduinoML is an example of a _Domain Specific Language_ (DSL), designed to model simple application executed on top of Arduino boards. It is specific to this class of applications, _i.e._, allowing anyone to model simple pieces of software that bind sensors to actuators. 
 
-For example, let’s consider the following scenario: _“As a user, considering a button and a LED, I want to switch on the LED after pushing the button. Pushing the button again will switch it off, and so on”_. The essence of ArduinoML is to support the definition of such an application. 
+For example, let’s consider the following scenario: _“As a user,  considering a button and a LED, I want to switch on the LED after pushing the button. Pushing the button again will switch it off, and so on”_. The essence of ArduinoML is to support the definition of such an application. 
 
 
 ![](https://raw.githubusercontent.com/mosser/ArduinoML-kernel/master/docs/platform_small.png)
