@@ -1,0 +1,16 @@
+application stateBasedAlarm
+
+# Pushing the button once switches the LED on, pushing it again switches it off.
+
+sensor   button: 9
+actuator led:    12
+
+-> off {
+    led <= LOW
+    button is HIGH => on
+}
+
+on {
+    led <= HIGH
+    button is HIGH => off
+}

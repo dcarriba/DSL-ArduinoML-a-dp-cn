@@ -17,8 +17,15 @@ bricks          :   (sensor|actuator)+;
 states          :   state+;
     state       :   initial? name=IDENTIFIER '{'  action+ transition '}';
     action      :   receiver=IDENTIFIER '<=' value=SIGNAL;
-    transition  :   trigger=IDENTIFIER 'is' value=SIGNAL '=>' next=IDENTIFIER ;
+    transition  :   condition '=>' next=IDENTIFIER ;
     initial     :   '->';
+
+condition       :   '(' condition ')'                       # parenCondition
+                |   'not' condition                         # notCondition
+                |   left=condition 'and' right=condition    # andCondition
+                |   left=condition 'or'  right=condition    # orCondition
+                |   trigger=IDENTIFIER 'is' value=SIGNAL    # sensorCondition
+                ;
 
 /*****************
  ** Lexer rules **
