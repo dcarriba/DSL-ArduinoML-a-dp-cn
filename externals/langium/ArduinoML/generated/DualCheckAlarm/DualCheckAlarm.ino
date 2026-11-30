@@ -1,52 +1,44 @@
-
-//Wiring code generated from an ArduinoML model
-// Application name: DualCheckAlarm
+// Wiring code generated from an ArduinoML model
+// Application name: dualCheckAlarm
 
 long debounce = 200;
-enum STATE {off, on};
 
+enum STATE {off, on};
 STATE currentState = off;
 
-bool button_oneBounceGuard = false;
-long button_oneLastDebounceTime = 0;
+boolean buttonOneBounceGuard = false;
+long buttonOneLastDebounceTime = 0;
 
-            
+boolean buttonTwoBounceGuard = false;
+long buttonTwoLastDebounceTime = 0;
 
-bool button_twoBounceGuard = false;
-long button_twoLastDebounceTime = 0;
+void setup(){
+  pinMode(9, INPUT);  // buttonOne [Sensor]
+  pinMode(8, INPUT);  // buttonTwo [Sensor]
+  pinMode(11, OUTPUT); // buzzer [Actuator]
+}
 
-            
-
-	void setup(){
-		pinMode(10, OUTPUT); // buzzer [Actuator]
-		pinMode(9, INPUT); // button_one [Sensor]
-		pinMode(8, INPUT); // button_two [Sensor]
+void loop() {
+	switch(currentState){
+		case off:
+			digitalWrite(11,LOW);
+			buttonOneBounceGuard = millis() - buttonOneLastDebounceTime > debounce;
+			buttonTwoBounceGuard = millis() - buttonTwoLastDebounceTime > debounce;
+			if( ((digitalRead(9) == HIGH) && (digitalRead(8) == HIGH)) && buttonOneBounceGuard && buttonTwoBounceGuard) {
+				buttonOneLastDebounceTime = millis();
+				buttonTwoLastDebounceTime = millis();
+				currentState = on;
+			}
+		break;
+		case on:
+			digitalWrite(11,HIGH);
+			buttonOneBounceGuard = millis() - buttonOneLastDebounceTime > debounce;
+			buttonTwoBounceGuard = millis() - buttonTwoLastDebounceTime > debounce;
+			if( ((digitalRead(9) == LOW) || (digitalRead(8) == LOW)) && buttonOneBounceGuard && buttonTwoBounceGuard) {
+				buttonOneLastDebounceTime = millis();
+				buttonTwoLastDebounceTime = millis();
+				currentState = off;
+			}
+		break;
 	}
-	void loop() {
-			switch(currentState){
-
-				case off:
-					digitalWrite(10,LOW);
-					button_oneBounceGuard = millis() - button_oneLastDebounceTime > debounce;
-					button_twoBounceGuard = millis() - button_twoLastDebounceTime > debounce;
-					if( (digitalRead(9) == HIGH && digitalRead(8) == HIGH) && button_oneBounceGuard && button_twoBounceGuard) {
-						button_oneLastDebounceTime = millis();
-						button_twoLastDebounceTime = millis();
-						currentState = on;
-					}
-		
-				break;
-				case on:
-					digitalWrite(10,HIGH);
-					button_oneBounceGuard = millis() - button_oneLastDebounceTime > debounce;
-					button_twoBounceGuard = millis() - button_twoLastDebounceTime > debounce;
-					if( (digitalRead(9) == LOW || digitalRead(8) == LOW) && button_oneBounceGuard && button_twoBounceGuard) {
-						button_oneLastDebounceTime = millis();
-						button_twoLastDebounceTime = millis();
-						currentState = off;
-					}
-		
-				break;
-		}
-	}
-	
+}

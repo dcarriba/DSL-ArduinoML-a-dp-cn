@@ -25,6 +25,36 @@ We consider here that the current directory is the `antlr` directory.
   3. Run the compiler using the `exec` plugin:
     * `mvn exec:java -Dexec.args="src/main/resources/red_button.arduinoml"`
     
+## Scenarios
+
+All in `src/main/resources/`, run with `mvn exec:java -Dexec.args="src/main/resources/<file>"`:
+
+| File | Content |
+|---|---|
+| `very_simple_alarm.arduinoml` | button pushed -> LED and buzzer on; released -> off |
+| `dual_check_alarm.arduinoml` | buzzer on iff both buttons are pushed (`and`), off when one is released (`or`) |
+| `state_based_alarm.arduinoml` | each push toggles the LED |
+| `multi_state_alarm.arduinoml` | push cycles idle -> buzz -> light -> idle |
+
+## Logical conditions
+
+A transition is guarded by a condition built from `sensor is HIGH|LOW` with `not`, `and`, `or` and parentheses:
+
+```
+transition ::= condition "=>" IDENTIFIER
+condition  ::= "(" condition ")"
+             | "not" condition
+             | condition "and" condition
+             | condition "or" condition
+             | IDENTIFIER "is" SIGNAL
+```
+
+Precedence is `not` > `and` > `or` (in ANTLR 4, earlier alternatives of a left-recursive rule bind tighter),
+so `a is HIGH and b is HIGH or c is HIGH` means `(a AND b) OR c`.
+`ModelBuilder.toCondition` turns the parse tree into the kernel condition tree
+(`SensorCondition`, `BinaryCondition`, `NotCondition`), which `ToWiring` generates as a fully parenthesised C expression.
+`and`, `or` and `not` are reserved words and cannot be used as brick names.
+
 ## Code Description
 
 ### The G4 Grammar

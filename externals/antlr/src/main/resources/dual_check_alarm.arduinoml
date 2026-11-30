@@ -1,0 +1,18 @@
+application dualCheckAlarm
+
+# The buzzer sounds if and only if both buttons are pushed at the same time.
+# Releasing at least one of the buttons stops the sound.
+
+sensor   buttonOne: 9
+sensor   buttonTwo: 11
+actuator buzzer:    10
+
+-> off {
+    buzzer <= LOW
+    buttonOne is HIGH and buttonTwo is HIGH => on
+}
+
+on {
+    buzzer <= HIGH
+    buttonOne is LOW or buttonTwo is LOW => off
+}

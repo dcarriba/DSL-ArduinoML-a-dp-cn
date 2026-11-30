@@ -1,0 +1,86 @@
+@startuml ArduinoML-kernel
+' ArduinoML kernel: original diagram (ArduinoML.png) + the logical conditions extension.
+' Change w.r.t. the original: Transition no longer holds "value" and "sensor";
+' it owns a Condition tree, whose leaf SensorCondition holds them.
+
+hide empty members
+hide circle
+hide stereotype
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #FFFFFF
+  BackgroundColor<<structural>> #FFCC66
+  BackgroundColor<<behavioral>> #CCFF66
+  BackgroundColor<<app>> #DDDDDD
+}
+
+enum SIGNAL <<structural>> {
+  +HIGH
+  +LOW
+}
+
+abstract class NamedElement {
+  +name : String
+}
+
+class App <<app>>
+
+class State <<behavioral>>
+class Action <<behavioral>> {
+  +value : SIGNAL
+}
+class Transition <<behavioral>>
+
+abstract class Brick <<structural>> {
+  +pin : Integer
+}
+class Sensor <<structural>>
+class Actuator <<structural>>
+
+' ---------- new: logical conditions ----------
+abstract class Condition <<behavioral>>
+class SensorCondition <<behavioral>> {
+  +value : SIGNAL
+}
+class BinaryCondition <<behavioral>> {
+  +operator : LogicalOperator
+}
+class NotCondition <<behavioral>>
+
+enum LogicalOperator <<behavioral>> {
+  +AND
+  +OR
+}
+
+' ---------- original diagram ----------
+NamedElement <|-- App
+NamedElement <|-- State
+NamedElement <|-- Brick
+
+App *--> "1..*" State : states
+App --> "1" State : initial
+App *--> "1..*" Brick : bricks
+
+State *--> "1..*" Action : actions
+State *--> "1" Transition : transition
+Transition --> "1" State : next
+
+Brick <|-- Sensor
+Brick <|-- Actuator
+
+Action --> "1" Actuator : actuator
+
+' ---------- new: Transition owns a condition tree ----------
+Transition *--> "1" Condition : condition
+
+Condition <|-- SensorCondition
+Condition <|-- BinaryCondition
+Condition <|-- NotCondition
+
+BinaryCondition *--> "1" Condition : left
+BinaryCondition *--> "1" Condition : right
+NotCondition *--> "1" Condition : condition
+SensorCondition --> "1" Sensor : sensor
+
+@enduml
