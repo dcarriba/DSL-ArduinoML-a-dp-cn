@@ -5,7 +5,7 @@ application verySimpleAlarm
 
 sensor   button: 9
 actuator led:    12
-actuator buzzer: 11
+actuator buzzer: 10
 
 -> off {
     led <= LOW

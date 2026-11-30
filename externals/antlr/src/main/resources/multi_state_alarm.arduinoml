@@ -5,7 +5,7 @@ application multiStateAlarm
 
 sensor   button: 9
 actuator led:    12
-actuator buzzer: 11
+actuator buzzer: 10
 
 -> idle {
     led <= LOW

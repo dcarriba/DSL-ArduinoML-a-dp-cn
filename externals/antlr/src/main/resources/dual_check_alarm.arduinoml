@@ -4,8 +4,8 @@ application dualCheckAlarm
 # Releasing at least one of the buttons stops the sound.
 
 sensor   buttonOne: 9
-sensor   buttonTwo: 8
-actuator buzzer:    11
+sensor   buttonTwo: 11
+actuator buzzer:    10
 
 -> off {
     buzzer <= LOW
