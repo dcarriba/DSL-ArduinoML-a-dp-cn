@@ -2,24 +2,24 @@ package io.github.mosser.arduinoml.kernel.behavioral;
 
 import io.github.mosser.arduinoml.kernel.generator.Visitor;
 import io.github.mosser.arduinoml.kernel.structural.SIGNAL;
-import io.github.mosser.arduinoml.kernel.structural.Sensor;
+import io.github.mosser.arduinoml.kernel.structural.DigitalSensor;
 
 public class SensorCondition extends Condition {
-    private Sensor sensor;
+    private DigitalSensor sensor;
     private SIGNAL value;
 
     public SensorCondition() { }
 
-    public SensorCondition(Sensor sensor, SIGNAL value) {
+    public SensorCondition(DigitalSensor sensor, SIGNAL value) {
         this.sensor = sensor;
         this.value = value;
     }
 
-    public Sensor getSensor() {
+    public DigitalSensor getSensor() {
         return sensor;
     }
 
-    public void setSensor(Sensor sensor) {
+    public void setSensor(DigitalSensor sensor) {
         this.sensor = sensor;
     }
 

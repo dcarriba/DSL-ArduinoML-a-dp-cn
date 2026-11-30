@@ -1,10 +1,7 @@
 package io.github.mosser.arduinoml.kernel.structural;
 
-import io.github.mosser.arduinoml.kernel.generator.Visitor;
-
-public class Sensor extends Brick {
-	@Override
-	public void accept(Visitor visitor) {
-		visitor.visit(this);
-	}
+/**
+ * An input brick: either a DigitalSensor or an AnalogSensor.
+ */
+public abstract class Sensor extends SinglePinBrick {
 }

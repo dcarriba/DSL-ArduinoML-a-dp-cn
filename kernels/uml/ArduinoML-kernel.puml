@@ -1,7 +1,7 @@
 @startuml ArduinoML-kernel
-' ArduinoML kernel: original diagram (ArduinoML.png) + the logical conditions extension.
-' Change w.r.t. the original: Transition no longer holds "value" and "sensor";
-' it owns a Condition tree, whose leaf SensorCondition holds them.
+' ArduinoML kernel: original diagram (ArduinoML.png) + logical conditions
+' + LCD screen extension + analog bricks extension.
+' Changes are marked "new: LCD", "new: bricks" (brick hierarchy) and "new: analog".
 
 hide empty members
 hide circle
@@ -27,18 +27,37 @@ abstract class NamedElement {
 class App <<app>>
 
 class State <<behavioral>>
-class Action <<behavioral>> {
+' new: LCD -- Action becomes abstract, the former Action is now DigitalAction
+abstract class Action <<behavioral>>
+class DigitalAction <<behavioral>> {
   +value : SIGNAL
 }
-class Transition <<behavioral>>
+abstract class Transition <<behavioral>>
+class SignalTransition <<behavioral>>
+class TimeTransition <<behavioral>> {
+  +delayInMS : Integer
+}
 
-abstract class Brick <<structural>> {
+' ---------- new: bricks -- brick hierarchy ----------
+abstract class Brick <<structural>>
+' renamed: DigitalBrick -> SinglePinBrick (a brick wired to one pin, digital or analog)
+abstract class SinglePinBrick <<structural>> {
   +pin : Integer
 }
-class Sensor <<structural>>
+' new: bricks -- a brick plugged on a bus connector, using several pins
+abstract class BusBrick <<structural>> {
+  +bus : Bus
+}
+abstract class Sensor <<structural>>
 class Actuator <<structural>>
+' new: analog -- digital / analog distinction (sensors only: actuators are always driven by a digital pin)
+class DigitalSensor <<structural>>
+class AnalogSensor <<structural>> {
+  +scale : Double = 1.0
+  +offset : Double = 0.0
+}
 
-' ---------- new: logical conditions ----------
+' ---------- logical conditions ----------
 abstract class Condition <<behavioral>>
 class SensorCondition <<behavioral>> {
   +value : SIGNAL
@@ -53,6 +72,51 @@ enum LogicalOperator <<behavioral>> {
   +OR
 }
 
+' ---------- new: analog -- threshold conditions ----------
+class ThresholdCondition <<behavioral>> {
+  +comparator : Comparator
+  +threshold : Double
+}
+
+enum Comparator <<behavioral>> {
+  +LT
+  +LE
+  +GT
+  +GE
+  +EQ
+  +NE
+}
+
+' ---------- new: analog -- driving an actuator with PWM (analogWrite) ----------
+class AnalogAction <<behavioral>>
+abstract class AnalogValue <<behavioral>>
+class ConstantValue <<behavioral>> {
+  +value : Integer
+}
+class SensorValue <<behavioral>>
+
+' ---------- new: LCD screen ----------
+class LCD <<structural>> {
+  +columns : Integer = 16
+  +rows : Integer = 2
+}
+
+enum Bus <<structural>> {
+  +BUS1
+  +BUS2
+  +BUS3
+}
+
+class DisplayAction <<behavioral>> {
+  +line : Integer
+}
+
+abstract class MessagePart <<behavioral>>
+class TextPart <<behavioral>> {
+  +text : String
+}
+class BrickValuePart <<behavioral>>
+
 ' ---------- original diagram ----------
 NamedElement <|-- App
 NamedElement <|-- State
@@ -66,21 +130,53 @@ State *--> "1..*" Action : actions
 State *--> "1..*" Transition : transitions {ordered}
 Transition --> "1" State : next
 
-Brick <|-- Sensor
-Brick <|-- Actuator
+' ---------- new: bricks -- brick hierarchy ----------
+Brick <|-- SinglePinBrick
+Brick <|-- BusBrick
+SinglePinBrick <|-- Sensor
+SinglePinBrick <|-- Actuator
+Sensor <|-- DigitalSensor
+Sensor <|-- AnalogSensor
+BusBrick <|-- LCD
 
-Action --> "1" Actuator : actuator
+' new: LCD -- the actuator link moves from Action to DigitalAction (digitalWrite)
+Action <|-- DigitalAction
+DigitalAction --> "1" Actuator : actuator
 
-' ---------- new: Transition owns a condition tree ----------
-Transition *--> "1" Condition : condition
+' ---------- Transition subclasses: triggered by inputs or by time ----------
+Transition <|-- SignalTransition
+Transition <|-- TimeTransition
+
+' ---------- SignalTransition owns a condition tree ----------
+SignalTransition *--> "1" Condition : condition
 
 Condition <|-- SensorCondition
 Condition <|-- BinaryCondition
 Condition <|-- NotCondition
+Condition <|-- ThresholdCondition
 
 BinaryCondition *--> "1" Condition : left
 BinaryCondition *--> "1" Condition : right
 NotCondition *--> "1" Condition : condition
-SensorCondition --> "1" Sensor : sensor
+SensorCondition --> "1" DigitalSensor : sensor
+ThresholdCondition --> "1" AnalogSensor : sensor
+
+' ---------- new: analog -- driving an actuator with PWM (analogWrite) ----------
+Action <|-- AnalogAction
+AnalogAction --> "1" Actuator : actuator
+AnalogAction *--> "1" AnalogValue : value
+
+AnalogValue <|-- ConstantValue
+AnalogValue <|-- SensorValue
+SensorValue --> "1" AnalogSensor : sensor
+
+' ---------- new: LCD screen ----------
+Action <|-- DisplayAction
+DisplayAction --> "1" LCD : lcd
+DisplayAction *--> "1..*" MessagePart : parts {ordered}
+
+MessagePart <|-- TextPart
+MessagePart <|-- BrickValuePart
+BrickValuePart --> "1" SinglePinBrick : brick
 
 @enduml

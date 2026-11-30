@@ -18,11 +18,22 @@ public abstract class Visitor<T> {
     public abstract void visit(SensorCondition condition);
     public abstract void visit(BinaryCondition condition);
     public abstract void visit(NotCondition condition);
+    public abstract void visit(ThresholdCondition condition);
 
-	public abstract void visit(Action action);
+	public abstract void visit(DigitalAction action);
+	public abstract void visit(AnalogAction action);
+
+	public abstract void visit(ConstantValue value);
+	public abstract void visit(SensorValue value);
+
+	public abstract void visit(DisplayAction action);
+	public abstract void visit(TextPart part);
+	public abstract void visit(BrickValuePart part);
+	public abstract void visit(LCD lcd);
 
 	public abstract void visit(Actuator actuator);
-	public abstract void visit(Sensor sensor);
+	public abstract void visit(DigitalSensor sensor);
+	public abstract void visit(AnalogSensor sensor);
 
 
 	/***********************

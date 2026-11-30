@@ -13,7 +13,7 @@ public class Switch {
 	public static void main(String[] args) {
 
 		// Declaring elementary bricks
-		Sensor button = new Sensor();
+		DigitalSensor button = new DigitalSensor();
 		button.setName("button");
 		button.setPin(9);
 
@@ -29,11 +29,11 @@ public class Switch {
 		off.setName("off");
 
 		// Creating actions
-		Action switchTheLightOn = new Action();
+		DigitalAction switchTheLightOn = new DigitalAction();
 		switchTheLightOn.setActuator(led);
 		switchTheLightOn.setValue(SIGNAL.HIGH);
 
-		Action switchTheLightOff = new Action();
+		DigitalAction switchTheLightOff = new DigitalAction();
 		switchTheLightOff.setActuator(led);
 		switchTheLightOff.setValue(SIGNAL.LOW);
 
