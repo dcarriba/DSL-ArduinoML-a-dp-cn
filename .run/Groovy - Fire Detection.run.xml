@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Groovy - Fire Detection" type="JarApplication" folderName="Groovy">
+    <option name="JAR_PATH" value="$PROJECT_DIR$/embeddeds/groovy/GroovuinoML/target/dsl-groovy-1.0-jar-with-dependencies.jar" />
+    <option name="PROGRAM_PARAMETERS" value="scripts/FireDetection.groovy" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/embeddeds/groovy/GroovuinoML" />
+    <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+    <option name="ALTERNATIVE_JRE_PATH" value="/home/bence/.sdkman/candidates/java/8.514.1.1-amzn" />
+    <method v="2" />
+  </configuration>
+</component>

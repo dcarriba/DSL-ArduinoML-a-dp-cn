@@ -1,9 +1,11 @@
 package main.groovy.groovuinoml.dsl
 
 import io.github.mosser.arduinoml.kernel.behavioral.TimeUnit
+import io.github.mosser.arduinoml.kernel.structural.Bus
 import org.codehaus.groovy.control.CompilerConfiguration
 import org.codehaus.groovy.control.customizers.SecureASTCustomizer
 import io.github.mosser.arduinoml.kernel.structural.SIGNAL
+import java.math.BigDecimal
 
 class GroovuinoMLDSL {
 	private GroovyShell shell
@@ -20,6 +22,12 @@ class GroovuinoMLDSL {
 		
 		binding.setVariable("high", SIGNAL.HIGH)
 		binding.setVariable("low", SIGNAL.LOW)
+		(0..5).each { index ->
+			binding.setVariable("A${index}", 14 + index)
+		}
+		Bus.values().each { bus ->
+			binding.setVariable(bus.name(), bus)
+		}
 		for (TimeUnit unit : TimeUnit.values()) {
 			binding.setVariable(unit.name().toLowerCase(), unit);
 		}
@@ -44,7 +52,7 @@ class GroovuinoMLDSL {
 			tokensWhitelist= []
 			//types allowed to be used  (including primitive types)
 			constantTypesClassesWhiteList= [
-				int, Integer, Number, Integer.TYPE, String, Object
+				int, Integer, Number, Integer.TYPE, BigDecimal, Double, Double.TYPE, String, Object
 			]
 			//classes who are allowed to be receivers of method calls
 			receiversClassesWhiteList= [
