@@ -1,0 +1,20 @@
+application dimmer
+
+analog sensor light: A1
+sensor button: 8
+actuator led: 9
+
+-> off {
+    led <= LOW
+    button is HIGH => dim
+}
+
+dim {
+    led <= 128
+    button is HIGH => follow
+}
+
+follow {
+    led <= light
+    button is HIGH => off
+}

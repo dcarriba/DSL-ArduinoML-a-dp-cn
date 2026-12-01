@@ -1,0 +1,15 @@
+application fireDetection
+
+analog sensor temperature: A4 scale 0.48828125 offset 0
+actuator buzzer: 10
+sensor button: 9
+
+-> normal {
+    buzzer <= LOW
+    temperature > 57 => alarm
+}
+
+alarm {
+    buzzer <= HIGH
+    temperature <= 55 and button is HIGH => normal
+}

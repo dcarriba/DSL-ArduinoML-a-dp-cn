@@ -35,25 +35,43 @@ All in `src/main/resources/`, run with `mvn exec:java -Dexec.args="src/main/reso
 | `dual_check_alarm.arduinoml` | buzzer on iff both buttons are pushed (`and`), off when one is released (`or`) |
 | `state_based_alarm.arduinoml` | each push toggles the LED |
 | `multi_state_alarm.arduinoml` | push cycles idle -> buzz -> light -> idle |
+| `red_button.arduinoml` | each push toggles the LED, with states declared in reverse order |
+| `fire_detection.arduinoml` | scaled analog temperature thresholds and a digital button condition |
+| `dimmer.arduinoml` | PWM output set to a constant or followed from an analog sensor |
+| `lcd_display.arduinoml` | LCD lines combine text with sensor and actuator values |
 
 ## Logical conditions
 
-A transition is guarded by a condition built from `sensor is HIGH|LOW` with `not`, `and`, `or` and parentheses:
+A transition is guarded by a condition built from digital sensor values or analog thresholds:
 
 ```
+brick      ::= "sensor" IDENTIFIER ":" INTEGER
+             | "analog" "sensor" IDENTIFIER ":" ANALOG_PIN
+               ["scale" number "offset" number]
+             | "actuator" IDENTIFIER ":" INTEGER
+             | "lcd" IDENTIFIER ":" BUS
+action     ::= IDENTIFIER "<=" ("HIGH" | "LOW" | INTEGER | IDENTIFIER)
+             | IDENTIFIER "displays" [displayLine] message [displayLine]
+displayLine::= "on" "line" INTEGER
+message    ::= messagePart ("+" messagePart)*
+messagePart::= STRING | IDENTIFIER
 transition ::= condition "=>" IDENTIFIER
 condition  ::= "(" condition ")"
              | "not" condition
              | condition "and" condition
              | condition "or" condition
-             | IDENTIFIER "is" SIGNAL
+             | IDENTIFIER "is" ("HIGH" | "LOW")
+             | IDENTIFIER comparator number
+comparator ::= "<" | "<=" | ">" | ">=" | "==" | "!="
+number     ::= INTEGER | DECIMAL
 ```
 
+`ANALOG_PIN` is `A0` through `A5`; `BUS` is `BUS1` through `BUS3`. Analog sensor scale and offset default to `1.0` and `0.0`. Display lines are zero-based and default to line 0.
 Precedence is `not` > `and` > `or` (in ANTLR 4, earlier alternatives of a left-recursive rule bind tighter),
 so `a is HIGH and b is HIGH or c is HIGH` means `(a AND b) OR c`.
 `ModelBuilder.toCondition` turns the parse tree into the kernel condition tree
-(`SensorCondition`, `BinaryCondition`, `NotCondition`), which `ToWiring` generates as a fully parenthesised C expression.
-`and`, `or` and `not` are reserved words and cannot be used as brick names.
+(`SensorCondition`, `ThresholdCondition`, `BinaryCondition`, `NotCondition`), which `ToWiring` generates as a fully parenthesised C expression.
+All literal keywords above are reserved and cannot be used as names.
 
 ## Code Description
 

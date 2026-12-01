@@ -1,0 +1,21 @@
+application lcdDisplay
+
+lcd screen: BUS2
+sensor button: 9
+analog sensor temperature: A4 scale 0.48828125 offset 0
+actuator red: 6
+actuator dim: 3
+
+-> idle {
+    screen displays "button := " + button on line 0
+    screen displays on line 1 "temp := " + temperature + " deg"
+    button is HIGH => lit
+}
+
+lit {
+    red <= HIGH
+    dim <= 200
+    screen displays "red light := " + red on line 0
+    screen displays "dim := " + dim on line 1
+    button is HIGH => idle
+}

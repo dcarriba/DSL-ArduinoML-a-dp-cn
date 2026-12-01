@@ -3,7 +3,7 @@
   * Author: [Sébastien Mosser](mailto:mosser@i3s.unice.fr?subject=ArduinoML) 
   * Version: 1.0
   
-This repository is a zoo of implementation of the very same language: ArduinoML. This language is kept simple and naive by essence, the goal of this repository is to store at the same location several implementations of the same concepts. 
+This repository is a zoo of implementation of the very same language: ArduinoML. This language is kept simple and naive by essence, the goal of this repository is to store at the same location several implementations of the same concepts.
 
 The idea of this zoo raise after the DSL course I made at [EJCP'15](http://ejcp2015.inria.fr/) and [JDEV'15](http://devlog.cnrs.fr/jdev2015) during June 2015. It is also used as a support for the _DSL Engineering_ course running at [Polytech'Nice](http://informatique.polytechnice.fr).
 
