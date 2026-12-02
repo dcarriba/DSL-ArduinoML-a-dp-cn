@@ -4,7 +4,7 @@
     <option name="PROGRAM_PARAMETERS" value="scripts/FireDetection.groovy" />
     <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/embeddeds/groovy/GroovuinoML" />
     <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
-    <option name="ALTERNATIVE_JRE_PATH" value="/home/bence/.sdkman/candidates/java/8.514.1.1-amzn" />
+    <option name="ALTERNATIVE_JRE_PATH" value="/Library/Java/JavaVirtualMachines/zulu-8.jdk/Contents/Home" />
     <method v="2" />
   </configuration>
 </component>

@@ -1,10 +1,10 @@
 application lcdDisplay
 
-lcd screen: BUS2
-sensor button: 9
+lcd screen: BUS1
+sensor button: 12
 analog sensor temperature: A4 scale 0.48828125 offset 0
-actuator red: 6
-actuator dim: 3
+actuator red: 10
+actuator dim: 11
 
 -> idle {
     screen displays "button := " + button on line 0
