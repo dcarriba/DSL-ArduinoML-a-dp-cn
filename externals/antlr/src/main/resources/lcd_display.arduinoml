@@ -6,16 +6,23 @@ analog sensor temperature: A4 scale 0.48828125 offset 0
 actuator red: 10
 actuator dim: 11
 
--> idle {
-    screen displays "button := " + button on line 0
-    screen displays on line 1 "temp := " + temperature + " deg"
-    button is HIGH => lit
+-> showTemperature {
+    red <= LOW
+    dim <= 0
+    screen displays "temp := " + temperature + " deg"
+    button is HIGH => redOn
 }
 
-lit {
+redOn {
     red <= HIGH
+    dim <= 0
+    screen displays "red light := " + red
+    button is HIGH => dimOn
+}
+
+dimOn {
+    red <= LOW
     dim <= 200
-    screen displays "red light := " + red on line 0
-    screen displays "dim := " + dim on line 1
-    button is HIGH => idle
+    screen displays "dim := " + dim
+    button is HIGH => showTemperature
 }

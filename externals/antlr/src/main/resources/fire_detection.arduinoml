@@ -11,5 +11,5 @@ sensor button: 9
 
 alarm {
     buzzer <= HIGH
-    temperature <= 55 and button is HIGH => normal
+    temperature <= 57 => normal
 }

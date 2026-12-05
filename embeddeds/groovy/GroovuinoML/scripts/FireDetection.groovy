@@ -8,6 +8,6 @@ state "alarm" means buzzer becomes high
 initial normal
 
 from normal to alarm when temperature isAbove 57
-from alarm to normal when temperature isAtMost 55 and button becomes high
+from alarm to normal when temperature isAtMost 57
 
 export "Fire Detection"
